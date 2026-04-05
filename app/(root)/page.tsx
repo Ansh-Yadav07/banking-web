@@ -1,57 +1,70 @@
 import HeaderBox from '@/components/HeaderBox'
-import RecentTransactions from '@/components/RecentTransactions';
-import RightSidebar from '@/components/RightSidebar';
-import TotalBalanceBox from '@/components/TotalBalanceBox';
-import { getAccount, getAccounts } from '@/lib/actions/bank.actions';
-import { getLoggedInUser } from '@/lib/actions/user.actions';
+import BalanceCard from '@/components/dashboard/BalanceCard'
+import ActivityFeed from '@/components/dashboard/ActivityFeed'
+import SpendingChart from '@/components/dashboard/SpendingChart'
+import AIInsightsPanel from '@/components/dashboard/AIInsightsPanel'
+import { getAccount, getAccounts } from '@/lib/actions/bank.actions'
+import { getLoggedInUser } from '@/lib/actions/user.actions'
 
-const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
-  const currentPage = Number(page as string) || 1;
-  const loggedIn = await getLoggedInUser();
-  const accounts = await getAccounts({ 
-    userId: loggedIn.$id 
-  })
+const ControlCenter = async ({ searchParams: { id, page } }: SearchParamProps) => {
+  const currentPage = Number(page as string) || 1
+  const loggedIn = await getLoggedInUser()
+  const accounts = await getAccounts({ userId: loggedIn.$id })
 
-  if(!accounts) return;
-  
-  const accountsData = accounts?.data;
-  const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
+  if (!accounts) return null
 
+  const accountsData = accounts?.data
+  const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId
   const account = await getAccount({ appwriteItemId })
 
   return (
-    <section className="home">
-      <div className="home-content">
-        <header className="home-header">
-          <HeaderBox 
-            type="greeting"
-            title="Welcome"
-            user={loggedIn?.firstName || 'Guest'}
-            subtext="Access and manage your account and transactions efficiently."
-          />
+    <section className="home-content">
+      {/* Greeting header */}
+      <HeaderBox
+        type="greeting"
+        title="Good morning,"
+        user={loggedIn?.firstName || 'Guest'}
+        subtext="Here's a snapshot of your financial world today."
+      />
 
-          <TotalBalanceBox 
+      {/* Main grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+
+        {/* LEFT COLUMN — col-span-2 */}
+        <div className="xl:col-span-2 flex flex-col gap-5">
+
+          {/* Balance card — full width of left column */}
+          <BalanceCard
             accounts={accountsData}
             totalBanks={accounts?.totalBanks}
             totalCurrentBalance={accounts?.totalCurrentBalance}
           />
-        </header>
 
-        <RecentTransactions 
-          accounts={accountsData}
-          transactions={account?.transactions}
-          appwriteItemId={appwriteItemId}
-          page={currentPage}
-        />
+          {/* Charts */}
+          <SpendingChart />
+
+          {/* AI Insights (visible on mobile / when no right col) */}
+          <div className="xl:hidden">
+            <AIInsightsPanel />
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN */}
+        <div className="flex flex-col gap-5">
+          {/* Activity Feed */}
+          <ActivityFeed
+            transactions={account?.transactions ?? []}
+            appwriteItemId={appwriteItemId}
+          />
+
+          {/* AI Insights panel (desktop only in right col) */}
+          <div className="hidden xl:block">
+            <AIInsightsPanel />
+          </div>
+        </div>
       </div>
-
-      <RightSidebar 
-        user={loggedIn}
-        transactions={account?.transactions}
-        banks={accountsData?.slice(0, 2)}
-      />
     </section>
   )
 }
 
-export default Home
+export default ControlCenter

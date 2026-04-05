@@ -1,14 +1,19 @@
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
 import { transactionCategoryStyles } from "@/constants"
-import { cn, formatAmount, formatDateTime, getTransactionStatus, removeSpecialCharacters } from "@/lib/utils"
+import {
+  cn,
+  formatAmount,
+  formatDateTime,
+  getTransactionStatus,
+  removeSpecialCharacters,
+} from "@/lib/utils"
 
 const CategoryBadge = ({ category }: CategoryBadgeProps) => {
   const {
@@ -16,75 +21,111 @@ const CategoryBadge = ({ category }: CategoryBadgeProps) => {
     backgroundColor,
     textColor,
     chipBackgroundColor,
-   } = transactionCategoryStyles[category as keyof typeof transactionCategoryStyles] || transactionCategoryStyles.default
-   
+  } =
+    transactionCategoryStyles[
+    category as keyof typeof transactionCategoryStyles
+    ] || transactionCategoryStyles.default
+
   return (
     <div className={cn('category-badge', borderColor, chipBackgroundColor)}>
       <div className={cn('size-2 rounded-full', backgroundColor)} />
-      <p className={cn('text-[12px] font-medium', textColor)}>{category}</p>
+      <p className={cn('text-[11px] font-medium', textColor)}>{category}</p>
     </div>
   )
-} 
+}
 
 const TransactionsTable = ({ transactions }: TransactionTableProps) => {
   return (
-    <Table>
-      <TableHeader className="bg-[#f9fafb]">
-        <TableRow>
-          <TableHead className="px-2">Transaction</TableHead>
-          <TableHead className="px-2">Amount</TableHead>
-          <TableHead className="px-2">Status</TableHead>
-          <TableHead className="px-2">Date</TableHead>
-          <TableHead className="px-2 max-md:hidden">Channel</TableHead>
-          <TableHead className="px-2 max-md:hidden">Category</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {transactions.map((t: Transaction) => {
-          const status = getTransactionStatus(new Date(t.date))
-          const amount = formatAmount(t.amount)
+    <div className="rounded-2xl overflow-hidden"
+      style={{ border: '1px solid rgba(255,255,255,0.07)' }}>
+      <Table>
+        <TableHeader>
+          <TableRow style={{ background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+            {['Transaction', 'Amount', 'Status', 'Date', 'Channel', 'Category'].map((h) => (
+              <TableHead
+                key={h}
+                className={`px-3 text-xs font-semibold uppercase tracking-wider py-3 ${h === 'Channel' || h === 'Category' ? 'max-md:hidden' : ''}`}
+                style={{ color: 'rgba(255,255,255,0.45)' }}
+              >
+                {h}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {transactions.map((t: Transaction) => {
+            const status = getTransactionStatus(new Date(t.date))
+            const amount = formatAmount(t.amount)
+            const isDebit = t.type === 'debit'
+            const isCredit = t.type === 'credit'
+            const isNegative = amount[0] === '-'
 
-          const isDebit = t.type === 'debit';
-          const isCredit = t.type === 'credit';
-
-          return (
-            <TableRow key={t.id} className={`${isDebit || amount[0] === '-' ? 'bg-[#FFFBFA]' : 'bg-[#F6FEF9]'} !over:bg-none !border-b-DEFAULT`}>
-              <TableCell className="max-w-[250px] pl-2 pr-10">
-                <div className="flex items-center gap-3">
-                  <h1 className="text-14 truncate font-semibold text-[#344054]">
+            return (
+              <TableRow
+                key={t.id}
+                className="transition-all !border-b-0"
+                style={{
+                  background:
+                    isDebit || isNegative
+                      ? 'rgba(239,68,68,0.03)'
+                      : 'rgba(16,185,129,0.03)',
+                  borderBottom: '1px solid rgba(255,255,255,0.04)',
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLTableRowElement).style.background =
+                    isDebit || isNegative
+                      ? 'rgba(239,68,68,0.07)'
+                      : 'rgba(16,185,129,0.07)'
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLTableRowElement).style.background =
+                    isDebit || isNegative
+                      ? 'rgba(239,68,68,0.03)'
+                      : 'rgba(16,185,129,0.03)'
+                }}
+              >
+                {/* Name */}
+                <TableCell className="max-w-[220px] pl-3 pr-6 py-3">
+                  <h1 className="text-[13px] truncate font-medium text-white">
                     {removeSpecialCharacters(t.name)}
                   </h1>
-                </div>
-              </TableCell>
+                </TableCell>
 
-              <TableCell className={`pl-2 pr-10 font-semibold ${
-                isDebit || amount[0] === '-' ?
-                  'text-[#f04438]'
-                  : 'text-[#039855]'
-              }`}>
-                {isDebit ? `-${amount}` : isCredit ? amount : amount}
-              </TableCell>
+                {/* Amount */}
+                <TableCell
+                  className={`pl-3 pr-6 py-3 text-sm font-semibold ${isDebit || isNegative ? 'text-red-400' : 'text-emerald-400'
+                    }`}
+                >
+                  {isDebit ? `-${amount}` : isCredit ? amount : amount}
+                </TableCell>
 
-              <TableCell className="pl-2 pr-10">
-                <CategoryBadge category={status} /> 
-              </TableCell>
+                {/* Status */}
+                <TableCell className="pl-3 pr-6 py-3">
+                  <CategoryBadge category={status} />
+                </TableCell>
 
-              <TableCell className="min-w-32 pl-2 pr-10">
-                {formatDateTime(new Date(t.date)).dateTime}
-              </TableCell>
+                {/* Date */}
+                <TableCell className="min-w-32 pl-3 pr-6 py-3 text-[12px]"
+                  style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  {formatDateTime(new Date(t.date)).dateTime}
+                </TableCell>
 
-              <TableCell className="pl-2 pr-10 capitalize min-w-24">
-               {t.paymentChannel}
-              </TableCell>
+                {/* Channel */}
+                <TableCell className="pl-3 pr-6 py-3 capitalize text-[12px] max-md:hidden"
+                  style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  {t.paymentChannel}
+                </TableCell>
 
-              <TableCell className="pl-2 pr-10 max-md:hidden">
-               <CategoryBadge category={t.category} /> 
-              </TableCell>
-            </TableRow>
-          )
-        })}
-      </TableBody>
-    </Table>
+                {/* Category */}
+                <TableCell className="pl-3 pr-6 py-3 max-md:hidden">
+                  <CategoryBadge category={t.category} />
+                </TableCell>
+              </TableRow>
+            )
+          })}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
