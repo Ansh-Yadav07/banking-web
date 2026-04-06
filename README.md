@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/-Appwrite-black?style=for-the-badge&logoColor=white&logo=appwrite&color=FD366E" alt="appwrite" />
   </div>
 
-  <h3 align="center">Horizon - A Modern Fintech Bank Application</h3>
+  <h3 align="center">Zensync: Modern Banking Platform</h3>
 </div>
 
 ## 📋 Table of Contents
@@ -19,36 +19,82 @@
 
 ## <a name="introduction">🤖 Introduction</a>
 
-Built with Next.js, Horizon is a modern financial platform that connects to multiple bank accounts, displays transactions in real-time, allows users to transfer money to other platform users, and manages their finances altogether.
+Built with Next.js, Zensync is a modern fintech dashboard that provides a unified interface for managing financial data. The platform focuses on a clean UI, analytics, and user experience by simulating banking features such as account management, transaction tracking, and financial insights.
 
 ## <a name="tech-stack">⚙️ Tech Stack</a>
 
 - **Framework**: Next.js
 - **Language**: TypeScript
 - **Backend as a Service**: Appwrite
-- **Banking API**: Plaid
-- **Payment Processing**: Dwolla
 - **Forms & Validation**: React Hook Form, Zod
 - **Styling**: TailwindCSS, ShadCN UI
 - **Data Visualization**: Chart.js
 
 ## <a name="features">🔋 Features</a>
 
-👉 **Authentication**: An ultra-secure SSR authentication with proper validations and authorization.
+👉 **Authentication (Demo-Based)**: Lightweight authentication system using local storage to simulate user sessions.
 
-👉 **Connect Banks**: Integrates with Plaid for multiple bank account linking.
+👉 **Dashboard Overview**: Displays total balance, connected accounts, recent transactions, and analytics in a clean UI.
 
-👉 **Home Page**: Shows general overview of user account with total balance from all connected banks, recent transactions, money spent on different categories, etc.
+👉 **Multi-Bank Simulation**: Shows multiple bank accounts using structured mock data to represent real-world banking scenarios.
 
-👉 **My Banks**: Check the complete list of all connected banks with respective balances and account details.
+👉 **Transaction Management**: View transaction history with filtering and categorization.
 
-👉 **Transaction History**: Includes pagination and filtering options for viewing transaction history of different banks.
+👉 **Analytics & Insights**: Visual charts and AI-based insights to analyze spending patterns.
 
-👉 **Real-time Updates**: Reflects changes across all relevant pages upon connecting new bank accounts.
+👉 **Funds Transfer (Simulated)**: UI-based transfer functionality to demonstrate transaction workflows.
 
-👉 **Funds Transfer**: Allows users to transfer funds using Dwolla to other accounts with required fields and recipient bank ID.
+👉 **Modern UI/UX**: Dark theme with blue glassmorphism design for a premium fintech experience.
 
-👉 **Responsiveness**: Ensures the application adapts seamlessly to various screen sizes and devices, providing a consistent user experience across desktop, tablet, and mobile platforms.
+👉 **Responsiveness**: Fully responsive design across desktop, tablet, and mobile devices.
+
+---
+
+## 👥 Multi-User System
+
+- Supports multiple users with independent sessions  
+- Each user has:
+  - Separate account balance  
+  - Individual transaction history  
+
+---
+
+## 💸 Fund Transfer (Simulated)
+
+- Transfer money between users  
+- Real-time balance updates  
+- Dual transaction records:
+  - Sender → "Sent"
+  - Receiver → "Received"  
+
+---
+
+## 🔄 Transaction Status Simulation
+
+- Mimics real banking workflow  
+- Status flow:
+  - Processing → Success  
+- Uses delay to simulate real transactions  
+
+---
+
+## 🔔 Notification System
+
+- Real-time toast notifications  
+- Sender receives confirmation  
+- Receiver gets incoming funds alert  
+- Auto-dismiss after a few seconds  
+
+---
+
+## 🎯 Project Scope
+
+This project focuses on:
+- UI/UX design  
+- System simulation  
+- Core banking workflows  
+
+External banking APIs (like Plaid or Dwolla transactions) are **not fully implemented** and are simulated for demonstration purposes.
 
 ## <a name="quick-start">🤸 Quick Start</a>
 
@@ -94,21 +140,12 @@ APPWRITE_BANK_COLLECTION_ID=
 APPWRITE_TRANSACTION_COLLECTION_ID=
 APPWRITE_SECRET=
 
-#PLAID
-PLAID_CLIENT_ID=
-PLAID_SECRET=
-PLAID_ENV=
-PLAID_PRODUCTS=
-PLAID_COUNTRY_CODES=
-
 #DWOLLA
-DWOLLA_KEY=
-DWOLLA_SECRET=
 DWOLLA_BASE_URL=https://api-sandbox.dwolla.com
 DWOLLA_ENV=sandbox
 ```
 
-Replace the placeholder values with your actual respective account credentials from Appwrite, Plaid, and Dwolla.
+Replace the placeholder values with your Appwrite credentials. External banking integrations are simulated for demonstration purposes.
 
 **Running the Project**
 

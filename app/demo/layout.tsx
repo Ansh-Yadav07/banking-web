@@ -6,15 +6,17 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
     LayoutDashboard, BarChart2, Activity, Sparkles,
-    Zap, CreditCard, LogOut,
+    Zap, CreditCard, LogOut, ArrowLeftRight,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getDemoUser, logoutDemo, type DemoUser } from '@/lib/demoAuth'
+import { ToastProvider } from '@/components/ToastProvider'
 
 const navItems = [
     { icon: LayoutDashboard, label: 'Dashboard', route: '/demo' },
     { icon: BarChart2, label: 'Analytics', route: '/demo/analytics' },
     { icon: Activity, label: 'Transactions', route: '/demo/transactions' },
+    { icon: ArrowLeftRight, label: 'Transfer', route: '/demo/transfer' },
     { icon: Sparkles, label: 'AI Insights', route: '/demo/ai-insights' },
     { icon: CreditCard, label: 'Connections', route: '/demo/api-status' },
 ]
@@ -178,9 +180,11 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
                     </button>
                 </div>
 
-                <main className="flex-1 overflow-auto">
-                    {children}
-                </main>
+                <ToastProvider>
+                    <main className="flex-1 overflow-auto">
+                        {children}
+                    </main>
+                </ToastProvider>
             </div>
         </div>
     )

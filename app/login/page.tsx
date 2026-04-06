@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Zap, Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react'
-import { loginDemo, isAuthenticated } from '@/lib/demoAuth'
+import { isAuthenticated } from '@/lib/demoAuth'
+import { authenticateUser } from '@/lib/userStore'
 
 export default function LoginPage() {
     const router = useRouter()
@@ -23,8 +24,15 @@ export default function LoginPage() {
         setError('')
         setLoading(true)
         await new Promise((r) => setTimeout(r, 750))
-        const user = loginDemo(email, password)
+        const user = authenticateUser(email, password)
         if (user) {
+            // Store minimal session for demoAuth compatibility
+            localStorage.setItem('zensync_demo_user', JSON.stringify({
+                name: user.name,
+                email: user.email,
+                avatar: user.avatar,
+                id: user.id,
+            }))
             router.replace('/demo')
         } else {
             setError('Invalid email or password. Please check your credentials.')
